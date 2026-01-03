@@ -1,0 +1,3098 @@
+{
+  "info": {
+    "name": "Greedhunter Academy API",
+    "description": "Complete API collection for Greedhunter Academy backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "AUTH Routes",
+      "item": [
+        {
+          "name": "1.1 User Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/signup",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"SecurePass123\",\n  \"name\": \"John Doe\",\n  \"phone\": \"9876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.2 User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"SecurePass123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.3 Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"your_refresh_token_here\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.4 Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/send-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "send-otp"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"type\": \"verify_email\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.5 Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/verify-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "verify-otp"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"otp\": \"123456\",\n  \"type\": \"verify_email\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.6 Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/reset-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"NewSecurePass123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.7 Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.8 Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "change-password"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"OldPass123\",\n  \"newPassword\": \"NewPass123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.9 Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "USERS Routes",
+      "item": [
+        {
+          "name": "2.1 Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.2 Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "profile"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2.3 Upload Avatar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/avatar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "avatar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.4 Get Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.5 Create User (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"TempPass123\",\n  \"name\": \"New User\",\n  \"phone\": \"9876543210\",\n  \"role\": \"student\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2.6 Get User by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.7 Update User (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543210\",\n  \"role\": \"instructor\",\n  \"isEmailVerified\": true,\n  \"isPhoneVerified\": true,\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "2.8 Block/Unblock User (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id/block",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "block"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isBlocked\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "2.9 Delete User (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "COURSES Routes",
+      "item": [
+        {
+          "name": "3.1 Get Course Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "categories"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.2 Get Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.3 Get Course by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.4 Get Course by Slug",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/slug/:slug",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "slug",
+                ":slug"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.5 Get Course Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id/details",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id",
+                "details"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.6 Get Courses (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/admin/all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "admin",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.7 Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete React Development Course\",\n  \"slug\": \"complete-react-development\",\n  \"description\": \"Learn React from basics to advanced\",\n  \"shortDescription\": \"Master React development\",\n  \"type\": \"live\",\n  \"price\": \"4999.00\",\n  \"originalPrice\": \"6999.00\",\n  \"thumbnailUrl\": \"https://example.com/thumbnail.jpg\",\n  \"previewVideoUrl\": \"https://example.com/preview.mp4\",\n  \"category\": \"Web Development\",\n  \"level\": \"intermediate\",\n  \"tags\": [\n    \"react\",\n    \"javascript\",\n    \"frontend\"\n  ],\n  \"durationMinutes\": 2400\n}"
+            }
+          }
+        },
+        {
+          "name": "3.8 Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.9 Publish Course",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id/publish",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id",
+                "publish"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "3.10 Upload Course Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id/image",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id",
+                "image"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.11 Feature Course (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id/feature",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id",
+                "feature"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"featured\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "3.12 Delete Course (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ENROLLMENTS Routes",
+      "item": [
+        {
+          "name": "4.1 Get My Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.2 Check Enrollment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/check/:courseId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                "check",
+                ":courseId"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.3 Get Enrollments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.4 Get Enrollment by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.5 Get User Enrollments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/user/:userId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                "user",
+                ":userId"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.6 Get Course Enrollment Stats (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/course/:courseId/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                "course",
+                ":courseId",
+                "stats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.7 Create Manual Enrollment (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user-uuid\",\n  \"courseId\": \"course-uuid\",\n  \"batchId\": \"batch-uuid\",\n  \"expiresAt\": \"2025-12-31T23:59:59Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "4.8 Update Enrollment Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/:id/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                ":id",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\"\n}"
+            }
+          }
+        },
+        {
+          "name": "4.9 Extend Enrollment (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/:id/extend",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                ":id",
+                "extend"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expiresAt\": \"2026-12-31T23:59:59Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "4.10 Cancel Enrollment (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/:id/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                ":id",
+                "cancel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.11 Delete Enrollment (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/enrollments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "enrollments",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PAYMENTS Routes",
+      "item": [
+        {
+          "name": "5.1 Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/order",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\",\n  \"batchId\": \"batch-uuid\",\n  \"couponCode\": \"DISCOUNT10\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5.2 Verify Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "verify"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"payment-uuid\",\n  \"razorpayOrderId\": \"order_xyz123\",\n  \"razorpayPaymentId\": \"pay_abc456\",\n  \"razorpaySignature\": \"signature_here\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5.3 Check Coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/check-coupon",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "check-coupon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"DISCOUNT10\",\n  \"courseId\": \"course-uuid\",\n  \"amount\": 4999\n}"
+            }
+          }
+        },
+        {
+          "name": "5.4 Get My Payments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.5 Get Payments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.6 Get Payment Stats (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "stats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.7 Get Payment by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.8 Process Refund (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/:id/refund",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                ":id",
+                "refund"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 2500,\n  \"reason\": \"Customer requested refund\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5.9 Get Coupons (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "coupons"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.10 Get Coupon by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/coupons/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "coupons",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.11 Create Coupon (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "coupons"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"WELCOME20\",\n  \"description\": \"Welcome discount\",\n  \"type\": \"percentage\",\n  \"value\": 20,\n  \"minPurchaseAmount\": 1000,\n  \"maxDiscountAmount\": 2000,\n  \"usageLimit\": 100,\n  \"perUserLimit\": 1,\n  \"courseId\": \"course-uuid\",\n  \"isActive\": true,\n  \"startsAt\": \"2024-01-01T00:00:00Z\",\n  \"expiresAt\": \"2024-12-31T23:59:59Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5.12 Update Coupon (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/coupons/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "coupons",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.13 Delete Coupon (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/coupons/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "coupons",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "BATCHES Routes",
+      "item": [
+        {
+          "name": "6.1 Get Batches",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/batches",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "batches"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6.2 Get Batch by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/batches/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "batches",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6.3 Create Batch (Admin/Instructor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/batches",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "batches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\",\n  \"name\": \"Morning Batch\",\n  \"description\": \"Morning session batch\",\n  \"startDate\": \"2024-02-01T09:00:00Z\",\n  \"endDate\": \"2024-04-01T11:00:00Z\",\n  \"maxStudents\": 50,\n  \"schedule\": [\n    {\n      \"day\": \"monday\",\n      \"startTime\": \"09:00\",\n      \"endTime\": \"11:00\"\n    }\n  ],\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "6.4 Update Batch (Admin/Instructor)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/batches/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "batches",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6.5 Delete Batch (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/batches/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "batches",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "QUIZZES Routes",
+      "item": [
+        {
+          "name": "7.1 Get Quizzes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quizzes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quizzes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7.2 Get Quiz by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quizzes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quizzes",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7.3 Create Quiz (Admin/Instructor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quizzes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quizzes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\",\n  \"title\": \"React Basics Quiz\",\n  \"description\": \"Test your React knowledge\",\n  \"durationMinutes\": 30,\n  \"totalQuestions\": 10,\n  \"passingScore\": 70,\n  \"isActive\": true,\n  \"questions\": [\n    {\n      \"question\": \"What is JSX?\",\n      \"options\": [\n        \"JavaScript XML\",\n        \"Java Syntax Extension\",\n        \"JSON XML\"\n      ],\n      \"correctAnswer\": 0,\n      \"explanation\": \"JSX is JavaScript XML\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "7.4 Update Quiz (Admin/Instructor)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quizzes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quizzes",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7.5 Delete Quiz (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quizzes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quizzes",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7.6 Submit Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quizzes/:id/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quizzes",
+                ":id",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    0,\n    1,\n    2\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ASSIGNMENTS Routes",
+      "item": [
+        {
+          "name": "8.1 Get Assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8.2 Get Assignment by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8.3 Create Assignment (Admin/Instructor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\",\n  \"title\": \"Build a Todo App\",\n  \"description\": \"Create a React todo application\",\n  \"instructions\": \"Use React hooks and local storage\",\n  \"dueDate\": \"2024-02-15T23:59:59Z\",\n  \"maxScore\": 100,\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "8.4 Update Assignment (Admin/Instructor)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8.5 Delete Assignment (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8.6 Submit Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submission\": \"Link to GitHub repo: https://github.com/user/todo-app\",\n  \"notes\": \"Used React hooks and Context API\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY Routes",
+      "item": [
+        {
+          "name": "9.1 Get Posts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/community/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "community",
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9.2 Get Post by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/community/posts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "community",
+                "posts",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9.3 Create Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/community/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "community",
+                "posts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Help with React state management\",\n  \"content\": \"I'm having trouble with useState...\",\n  \"tags\": [\n    \"react\",\n    \"state\"\n  ],\n  \"isAnonymous\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "9.4 Update Post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/community/posts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "community",
+                "posts",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9.5 Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/community/posts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "community",
+                "posts",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9.6 Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/community/posts/:id/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "community",
+                "posts",
+                ":id",
+                "comments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Try using useReducer for complex state\",\n  \"isAnonymous\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ANNOUNCEMENTS Routes",
+      "item": [
+        {
+          "name": "10.1 Get Announcements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/announcements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "announcements"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10.2 Get Announcement by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/announcements/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "announcements",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10.3 Create Announcement (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/announcements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "announcements"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Course Launch\",\n  \"content\": \"We're excited to announce our new AI course\",\n  \"type\": \"info\",\n  \"targetAudience\": \"all\",\n  \"isActive\": true,\n  \"expiresAt\": \"2024-03-01T00:00:00Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "10.4 Update Announcement (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/announcements/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "announcements",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10.5 Delete Announcement (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/announcements/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "announcements",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "NOTIFICATIONS Routes",
+      "item": [
+        {
+          "name": "11.1 Get My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11.2 Mark as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/:id/read",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                ":id",
+                "read"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11.3 Mark All as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/read-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "read-all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11.4 Get Notifications (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11.5 Create Notification (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Course Update\",\n  \"message\": \"New module added to React course\",\n  \"type\": \"info\",\n  \"userId\": \"user-uuid\",\n  \"courseId\": \"course-uuid\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TICKETS Routes",
+      "item": [
+        {
+          "name": "12.1 Get My Tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12.2 Get My Ticket by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/my/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                "my",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12.3 Create Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Payment issue\",\n  \"description\": \"Unable to complete payment\",\n  \"priority\": \"medium\",\n  \"category\": \"payment\"\n}"
+            }
+          }
+        },
+        {
+          "name": "12.4 Add Message to Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/:id/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                ":id",
+                "messages"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Please help resolve this issue\",\n  \"isInternal\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "12.5 Get Tickets (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12.6 Get Ticket by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12.7 Update Ticket (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\",\n  \"priority\": \"high\",\n  \"assignedTo\": \"admin-uuid\"\n}"
+            }
+          }
+        },
+        {
+          "name": "12.8 Update Ticket Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/:id/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                ":id",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "12.9 Assign Ticket (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/:id/assign",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                ":id",
+                "assign"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedTo\": \"admin-uuid\"\n}"
+            }
+          }
+        },
+        {
+          "name": "12.10 Delete Ticket (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tickets",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REVIEWS Routes",
+      "item": [
+        {
+          "name": "13.1 Get Reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13.2 Get Review by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reviews/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13.3 Create Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\",\n  \"rating\": 5,\n  \"title\": \"Excellent course!\",\n  \"content\": \"Learned a lot, highly recommend\",\n  \"isAnonymous\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "13.4 Update Review",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reviews/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13.5 Delete Review",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reviews/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CERTIFICATES Routes",
+      "item": [
+        {
+          "name": "14.1 Get My Certificates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/certificates/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "certificates",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "14.2 Get Certificate by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/certificates/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "certificates",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "14.3 Generate Certificate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/certificates/generate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "certificates",
+                "generate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\"\n}"
+            }
+          }
+        },
+        {
+          "name": "14.4 Get Certificates (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/certificates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "certificates"
+              ]
+            }
+          }
+        },
+        {
+          "name": "14.5 Verify Certificate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/certificates/verify/:certificateId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "certificates",
+                "verify",
+                ":certificateId"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROGRESS Routes",
+      "item": [
+        {
+          "name": "15.1 Get My Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "progress",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "15.2 Get Course Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress/course/:courseId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "progress",
+                "course",
+                ":courseId"
+              ]
+            }
+          }
+        },
+        {
+          "name": "15.3 Update Progress",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course-uuid\",\n  \"resourceId\": \"resource-uuid\",\n  \"progress\": 75,\n  \"completed\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "15.4 Get Progress (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DASHBOARD Routes",
+      "item": [
+        {
+          "name": "16.1 Get Student Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/student",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard",
+                "student"
+              ]
+            }
+          }
+        },
+        {
+          "name": "16.2 Get Instructor Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/instructor",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard",
+                "instructor"
+              ]
+            }
+          }
+        },
+        {
+          "name": "16.3 Get Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard",
+                "admin"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ADMIN Routes",
+      "item": [
+        {
+          "name": "17.1 Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "dashboard"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17.2 Block User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/users/:id/block",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "users",
+                ":id",
+                "block"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Violation of terms\"\n}"
+            }
+          }
+        },
+        {
+          "name": "17.3 Change User Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/users/:id/role",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "users",
+                ":id",
+                "role"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"instructor\"\n}"
+            }
+          }
+        },
+        {
+          "name": "17.4 Initiate Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/payments/:id/refund",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "payments",
+                ":id",
+                "refund"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000,\n  \"reason\": \"Customer dissatisfaction\"\n}"
+            }
+          }
+        },
+        {
+          "name": "17.5 Create Coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/coupons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "coupons"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"ADMIN20\",\n  \"type\": \"percentage\",\n  \"value\": 20,\n  \"usageLimit\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "17.6 Update Coupon",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/coupons/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "coupons",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17.7 Create Announcement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/announcements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "announcements"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Maintenance Notice\",\n  \"content\": \"Site will be down for maintenance\",\n  \"type\": \"warning\",\n  \"targetAudience\": \"all\"\n}"
+            }
+          }
+        },
+        {
+          "name": "17.8 Get Users List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17.9 Get Payments List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17.10 Get Tickets List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/tickets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "tickets"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17.11 Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/audit-logs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "audit-logs"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WEBHOOKS Routes",
+      "item": [
+        {
+          "name": "18.1 Razorpay Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/webhooks/razorpay",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhooks",
+                "razorpay"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {\nconst response = pm.response.json();\npm.environment.set(\"token\", response.accessToken);\npm.environment.set(\"refresh_token\", response.refreshToken);\n}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
