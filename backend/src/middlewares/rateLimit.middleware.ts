@@ -9,7 +9,7 @@
  * - Custom error responses
  */
 
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import type { Request, Response, NextFunction } from 'express';
 import config from '../config/config';
 import { logger } from '../utils/logger';
@@ -17,10 +17,10 @@ import { logger } from '../utils/logger';
 const LOG_PREFIX = '[RateLimit]';
 
 /**
- * Custom key generator - uses IP + optional user ID
+ * Custom key generator - uses IP + optional user ID with proper IPv6 support
  */
 function keyGenerator(req: Request): string {
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const ip = ipKeyGenerator(req);
   const userId = (req as any).user?.userId;
   return userId ? `${ip}:${userId}` : ip;
 }

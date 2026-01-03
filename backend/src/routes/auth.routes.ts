@@ -15,6 +15,7 @@ import {
   verifyOtpSchema,
   resetPasswordSchema,
   changePasswordSchema,
+  forgotPasswordSchema,
 } from '../validators/auth.schema';
 import { strictAuthLimiter, passwordResetLimiter } from '../middlewares/rateLimit.middleware';
 
@@ -25,6 +26,7 @@ router.post('/signup', strictAuthLimiter, validateBody(signupSchema), authContro
 router.post('/login', strictAuthLimiter, validateBody(loginSchema), authController.login);
 router.post('/refresh', validateBody(refreshTokenSchema), authController.refresh);
 router.post('/send-otp', passwordResetLimiter, validateBody(sendOtpSchema), authController.sendOtp);
+router.post('/forgot-password', passwordResetLimiter, validateBody(forgotPasswordSchema), authController.forgotPassword);
 router.post('/verify-otp', validateBody(verifyOtpSchema), authController.verifyOtp);
 router.post('/reset-password', passwordResetLimiter, validateBody(resetPasswordSchema), authController.resetPassword);
 

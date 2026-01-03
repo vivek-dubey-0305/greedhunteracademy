@@ -2,6 +2,7 @@ import { createServer } from 'http';
 import app from './app';
 import { env, validateEnv } from './config/env';
 import { testConnection, closeConnection } from './config/db';
+import { connectRedis, disconnectRedis } from './config/redis';
 import { initializeSocket } from './config/socket';
 import { initializeSocketHandlers } from './sockets';
 import { initializeJobs, stopJobs, getJobStatus } from './jobs';
@@ -46,6 +47,9 @@ const gracefulShutdown = async (signal: string) => {
     // Close database connections
     await closeConnection();
 
+    // Close Redis connections
+    await disconnectRedis();
+
     // Close HTTP server
     server.close(() => {
       logger.info('✅ HTTP server closed');
@@ -87,6 +91,9 @@ const startServer = async () => {
     if (!dbConnected) {
       throw new Error('Database connection failed');
     }
+
+    // Connect to Redis
+    await connectRedis();
 
     // Initialize socket handlers
     initializeSocketHandlers(io);

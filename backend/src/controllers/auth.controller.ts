@@ -147,6 +147,26 @@ export async function sendOtp(req: Request, res: Response): Promise<void> {
 }
 
 /**
+ * POST /auth/forgot-password
+ * Send OTP for password reset
+ */
+export async function forgotPassword(req: Request, res: Response): Promise<void> {
+  try {
+    const { email } = req.body;
+
+    logger.info(`${LOG_PREFIX} Forgot password request`, { email });
+
+    await authService.sendOtp(email, 'reset_password');
+
+    // Always return success for security (don't reveal if user exists)
+    successResponse(res, 'If the email exists, a password reset OTP has been sent');
+  } catch (error) {
+    logger.error(`${LOG_PREFIX} Forgot password error`, { error });
+    errorResponse(res, 'Failed to send password reset OTP', 500);
+  }
+}
+
+/**
  * POST /auth/verify-otp
  * Verify OTP
  */

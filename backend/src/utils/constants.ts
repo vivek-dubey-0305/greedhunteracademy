@@ -53,7 +53,7 @@ export const JWT_CONSTANTS = {
 // Rate limiting
 export const RATE_LIMITS = {
   GENERAL: 100, // requests per 15 minutes
-  AUTH: 5, // auth requests per 15 minutes
+  AUTH: 50, // auth requests per 15 minutes
   PAYMENT: 10, // payment requests per 15 minutes
 } as const;
 
